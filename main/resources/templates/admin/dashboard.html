@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/header :: head"></head>
+<body>
+<!-- Header -->
+<header th:replace="fragments/header :: header"></header>
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h6 class="mb-0"><i class="fas fa-cogs me-2"></i>Administration</h6>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a th:href="@{/admin/dashboard}" class="list-group-item list-group-item-action active">
+                        <i class="fas fa-chart-line me-2"></i>Tableau de bord
+                    </a>
+                    <a th:href="@{/admin/products}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-box me-2"></i>Produits
+                    </a>
+                    <a th:href="@{/admin/orders}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-shopping-cart me-2"></i>Commandes
+                    </a>
+                    <a th:href="@{/admin/users}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-users me-2"></i>Utilisateurs
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Tableau de bord</h2>
+                <span class="text-muted">Bienvenue, <span sec:authentication="name"></span></span>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row mb-4">
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="mb-0" th:text="${totalProducts}">0</h4>
+                                    <p class="mb-0">Produits</p>
+                                </div>
+                                <i class="fas fa-box fa-2x opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-success text-white">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="mb-0" th:text="${totalOrders}">0</h4>
+                                    <p class="mb-0">Commandes</p>
+                                </div>
+                                <i class="fas fa-shopping-cart fa-2x opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-info text-white">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="mb-0" th:text="${totalUsers}">0</h4>
+                                    <p class="mb-0">Utilisateurs</p>
+                                </div>
+                                <i class="fas fa-users fa-2x opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-warning text-white">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="mb-0" th:text="${#lists.size(lowStockProducts)}">0</h4>
+                                    <p class="mb-0">Stock faible</p>
+                                </div>
+                                <i class="fas fa-exclamation-triangle fa-2x opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders and Low Stock -->
+            <div class="row">
+                <div class="col-lg-8 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Commandes Récentes</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Client</th>
+                                        <th>Total</th>
+                                        <th>Statut</th>
+                                        <th>Date</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr th:each="order : ${recentOrders}">
+                                        <td th:text="'#' + ${order.id}">#1</td>
+                                        <td th:text="${order.user.firstName + ' ' + order.user.lastName}">Client</td>
+                                        <td th:text="${order.total + ' DH'}">100 DH</td>
+                                        <td>
+                                                    <span th:class="'badge ' + (${order.status.name() == 'PENDING'} ? 'bg-warning' :
+                                                                              ${order.status.name() == 'CONFIRMED'} ? 'bg-info' :
+                                                                              ${order.status.name() == 'DELIVERED'} ? 'bg-success' : 'bg-secondary')"
+                                                          th:text="${order.status}">Statut</span>
+                                        </td>
+                                        <td th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy')}">Date</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Produits - Stock Faible</h5>
+                        </div>
+                        <div class="card-body">
+                            <div th:if="${#lists.isEmpty(lowStockProducts)}" class="text-center text-muted">
+                                <i class="fas fa-check-circle fa-2x mb-2"></i>
+                                <p>Tous les stocks sont OK</p>
+                            </div>
+
+                            <div th:each="product : ${lowStockProducts}" class="d-flex justify-content-between align-items-center mb-2">
+                                <div>
+                                    <h6 class="mb-0" th:text="${product.name}">Produit</h6>
+                                    <small class="text-muted">Stock: <span th:text="${product.stock}">0</span></small>
+                                </div>
+                                <span class="badge bg-warning">Faible</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<!-- Scripts -->
+<div th:replace="fragments/footer :: scripts"></div>
+</body>
+</html>
