@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head"></head>
+<body>
+<!-- Header -->
+<header th:replace="fragments/header :: header"></header>
+
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/}">Accueil</a></li>
+            <li class="breadcrumb-item active">Produits</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Sidebar Filtres -->
+        <div class="col-lg-3 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filtres</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Recherche -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Rechercher</label>
+                        <form th:action="@{/products}" method="get">
+                            <div class="input-group">
+                                <input type="text" name="search" class="form-control"
+                                       th:value="${param.search}" placeholder="Nom du produit...">
+                                <button type="submit" class="btn btn-outline-primary">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Catégories -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Catégories</label>
+                        <div class="list-group list-group-flush">
+                            <a th:href="@{/products}"
+                               th:class="'list-group-item list-group-item-action' + (${selectedCategory == null} ? ' active' : '')">
+                                <i class="fas fa-th-large me-2"></i>Toutes les catégories
+                                <span class="badge bg-secondary float-end" th:if="${totalProducts}" th:text="${totalProducts}">0</span>
+                            </a>
+                            <a th:each="category : ${categories}"
+                               th:href="@{/products(category=${category.id})}"
+                               th:class="'list-group-item list-group-item-action' + (${selectedCategory == category.id} ? ' active' : '')"
+                               th:text="${category.name}">
+                                Catégorie
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Tri par prix -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Trier par prix</label>
+                        <div class="d-grid gap-2">
+                            <a th:href="@{/products(sort='price,asc')}" class="btn btn-outline-secondary btn-sm">
+                                <i class="fas fa-sort-amount-up me-2"></i>Prix croissant
+                            </a>
+                            <a th:href="@{/products(sort='price,desc')}" class="btn btn-outline-secondary btn-sm">
+                                <i class="fas fa-sort-amount-down me-2"></i>Prix décroissant
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Disponibilité -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Disponibilité</label>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="inStock">
+                            <label class="form-check-label" for="inStock">
+                                En stock uniquement
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenu principal -->
+        <div class="col-lg-9">
+            <!-- En-tête de la section -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 mb-1">
+                        <span th:if="${selectedCategory == null}">Tous nos produits</span>
+                        <span th:if="${selectedCategory != null}" th:text="${categoryName}">Catégorie</span>
+                    </h1>
+                    <p class="text-muted" th:if="${searchTerm}">
+                        Résultats pour "<strong th:text="${searchTerm}"></strong>"
+                    </p>
+                    <small class="text-muted">
+                        <span th:text="${productsPage.totalElements}">0</span> produit(s) trouvé(s)
+                    </small>
+                </div>
+
+                <!-- Sélecteur d'affichage -->
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-secondary active" id="gridView">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" id="listView">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Alertes -->
+            <div th:if="${param.error}" class="alert alert-warning mb-4">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                Aucun produit trouvé pour votre recherche.
+            </div>
+
+            <!-- Grille des produits -->
+            <div id="productsGrid" class="row">
+                <div class="col-lg-4 col-md-6 mb-4" th:each="product : ${products}">
+                    <div class="card product-card h-100">
+                        <!-- Image -->
+                        <div class="position-relative">
+                            <img th:src="${product.imageUrl ?: '/images/placeholder.jpg'}"
+                                 class="product-image"
+                                 th:alt="${product.name}"
+                                 onerror="this.src='/images/placeholder.jpg'">
+
+                            <!-- Badges -->
+                            <div class="position-absolute top-0 end-0 m-2">
+                                <span th:if="${product.stock == 0}" class="badge bg-danger">Rupture</span>
+                                <span th:if="${product.stock > 0 && product.stock <= 5}" class="badge bg-warning">Stock faible</span>
+                            </div>
+
+                            <!-- Actions rapides -->
+                            <div class="product-actions">
+                                <button class="btn btn-sm btn-light quick-view"
+                                        th:data-product-id="${product.id}"
+                                        title="Aperçu rapide">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-light add-to-wishlist"
+                                        th:data-product-id="${product.id}"
+                                        title="Ajouter aux favoris">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Contenu -->
+                        <div class="card-body d-flex flex-column">
+                            <!-- Catégorie -->
+                            <small class="text-muted mb-1" th:text="${product.category.name}">Catégorie</small>
+
+                            <!-- Titre -->
+                            <h5 class="product-title mb-2">
+                                <a th:href="@{/product/{id}(id=${product.id})}"
+                                   class="text-decoration-none text-dark"
+                                   th:text="${product.name}">
+                                    Nom du produit
+                                </a>
+                            </h5>
+
+                            <!-- Description -->
+                            <p class="text-muted small flex-grow-1"
+                               th:text="${#strings.abbreviate(product.description, 80)}">
+                                Description du produit...
+                            </p>
+
+                            <!-- Prix et stock -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="product-price h5 mb-0 text-primary"
+                                          th:text="${product.price + ' DH'}">Prix</span>
+                                <small class="text-muted" th:if="${product.stock > 0}">
+                                    Stock: <span th:text="${product.stock}">10</span>
+                                </small>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary add-to-cart"
+                                        th:data-product-id="${product.id}"
+                                        th:disabled="${product.stock == 0}">
+                                    <i class="fas fa-cart-plus me-1"></i>
+                                    <span th:if="${product.stock > 0}">Ajouter au panier</span>
+                                    <span th:if="${product.stock == 0}">Indisponible</span>
+                                </button>
+                                <a th:href="@{/product/{id}(id=${product.id})}"
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-info-circle me-1"></i>Détails
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Liste des produits (vue alternative) -->
+            <div id="productsList" class="d-none">
+                <div class="card mb-3" th:each="product : ${products}">
+                    <div class="row g-0">
+                        <div class="col-md-3">
+                            <img th:src="${product.imageUrl ?: '/images/placeholder.jpg'}"
+                                 class="img-fluid rounded-start h-100 object-cover"
+                                 th:alt="${product.name}"
+                                 style="max-height: 200px;">
+                        </div>
+                        <div class="col-md-9">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <small class="text-muted" th:text="${product.category.name}">Catégorie</small>
+                                        <h5 class="card-title" th:text="${product.name}">Nom du produit</h5>
+                                        <p class="card-text" th:text="${product.description}">Description</p>
+                                    </div>
+                                    <div class="text-end">
+                                        <h4 class="text-primary" th:text="${product.price + ' DH'}">Prix</h4>
+                                        <p class="text-muted mb-2" th:if="${product.stock > 0}">
+                                            Stock: <span th:text="${product.stock}">10</span>
+                                        </p>
+                                        <div class="d-grid gap-2" style="min-width: 150px;">
+                                            <button class="btn btn-primary add-to-cart"
+                                                    th:data-product-id="${product.id}"
+                                                    th:disabled="${product.stock == 0}">
+                                                <i class="fas fa-cart-plus"></i> Ajouter
+                                            </button>
+                                            <a th:href="@{/product/{id}(id=${product.id})}"
+                                               class="btn btn-outline-primary btn-sm">
+                                                Détails
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message si aucun produit -->
+            <div th:if="${#lists.isEmpty(products)}" class="text-center py-5">
+                <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                <h4 class="text-muted">Aucun produit trouvé</h4>
+                <p class="text-muted">Essayez de modifier vos critères de recherche</p>
+                <a th:href="@{/products}" class="btn btn-primary">
+                    <i class="fas fa-refresh me-2"></i>Voir tous les produits
+                </a>
+            </div>
+
+            <!-- Pagination -->
+            <nav th:if="${productsPage.totalPages > 1}" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <!-- Première page -->
+                    <li th:class="'page-item' + (${productsPage.first} ? ' disabled' : '')">
+                        <a class="page-link" th:href="@{/products(page=0)}">
+                            <i class="fas fa-angle-double-left"></i>
+                        </a>
+                    </li>
+
+                    <!-- Page précédente -->
+                    <li th:class="'page-item' + (${productsPage.first} ? ' disabled' : '')">
+                        <a class="page-link" th:href="@{/products(page=${productsPage.number - 1})}">
+                            <i class="fas fa-angle-left"></i>
+                        </a>
+                    </li>
+
+                    <!-- Pages numérotées -->
+                    <li th:each="page : ${#numbers.sequence(0, productsPage.totalPages - 1)}"
+                        th:if="${page >= productsPage.number - 2 && page <= productsPage.number + 2}"
+                        th:class="'page-item' + (${page == productsPage.number} ? ' active' : '')">
+                        <a class="page-link" th:href="@{/products(page=${page})}" th:text="${page + 1}">1</a>
+                    </li>
+
+                    <!-- Page suivante -->
+                    <li th:class="'page-item' + (${productsPage.last} ? ' disabled' : '')">
+                        <a class="page-link" th:href="@{/products(page=${productsPage.number + 1})}">
+                            <i class="fas fa-angle-right"></i>
+                        </a>
+                    </li>
+
+                    <!-- Dernière page -->
+                    <li th:class="'page-item' + (${productsPage.last} ? ' disabled' : '')">
+                        <a class="page-link" th:href="@{/products(page=${productsPage.totalPages - 1})}">
+                            <i class="fas fa-angle-double-right"></i>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Info pagination -->
+                <div class="text-center text-muted mt-2">
+                    Page <strong th:text="${productsPage.number + 1}">1</strong>
+                    sur <strong th:text="${productsPage.totalPages}">1</strong>
+                    (<strong th:text="${productsPage.totalElements}">0</strong> produits au total)
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Modal aperçu rapide -->
+<div class="modal fade" id="quickViewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Aperçu rapide</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="quickViewContent">
+                <!-- Contenu chargé dynamiquement -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<!-- Scripts -->
+<div th:replace="fragments/footer :: scripts"></div>
+<div th:replace="fragments/header :: header-scripts"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Changement de vue grille/liste
+        const gridView = document.getElementById('gridView');
+        const listView = document.getElementById('listView');
+        const productsGrid = document.getElementById('productsGrid');
+        const productsList = document.getElementById('productsList');
+
+        gridView?.addEventListener('click', function() {
+            this.classList.add('active');
+            listView.classList.remove('active');
+            productsGrid.classList.remove('d-none');
+            productsList.classList.add('d-none');
+            localStorage.setItem('productsView', 'grid');
+        });
+
+        listView?.addEventListener('click', function() {
+            this.classList.add('active');
+            gridView.classList.remove('active');
+            productsList.classList.remove('d-none');
+            productsGrid.classList.add('d-none');
+            localStorage.setItem('productsView', 'list');
+        });
+
+        // Restaurer la vue préférée
+        const savedView = localStorage.getItem('productsView');
+        if (savedView === 'list') {
+            listView?.click();
+        }
+
+        // Gestion du panier
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.dataset.productId;
+                addToCart(productId, this);
+            });
+        });
+
+        // Aperçu rapide
+        document.querySelectorAll('.quick-view').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.dataset.productId;
+                showQuickView(productId);
+            });
+        });
+
+        // Favoris
+        document.querySelectorAll('.add-to-wishlist').forEach(button => {
+            button.addEventListener('click', function() {
+                const productId = this.dataset.productId;
+                toggleWishlist(productId, this);
+            });
+        });
+
+        // Filtrage par disponibilité
+        document.getElementById('inStock')?.addEventListener('change', function() {
+            const url = new URL(window.location);
+            if (this.checked) {
+                url.searchParams.set('inStock', 'true');
+            } else {
+                url.searchParams.delete('inStock');
+            }
+            window.location.href = url.toString();
+        });
+
+        function addToCart(productId, button) {
+            // Animation du bouton
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Ajout...';
+            button.disabled = true;
+
+            // Simuler l'ajout (remplacer par votre logique)
+            setTimeout(() => {
+                // Logique d'ajout au panier
+                let cart = JSON.parse(localStorage.getItem('outiland_cart') || '[]');
+
+                const existingItem = cart.find(item => item.id == productId);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    // Récupérer les infos du produit
+                    const productCard = button.closest('.product-card');
+                    const name = productCard.querySelector('.product-title').textContent.trim();
+                    const price = parseFloat(productCard.querySelector('.product-price').textContent.replace(' DH', ''));
+                    const image = productCard.querySelector('.product-image').src;
+
+                    cart.push({
+                        id: parseInt(productId),
+                        name: name,
+                        price: price,
+                        quantity: 1,
+                        image: image
+                    });
+                }
+
+                localStorage.setItem('outiland_cart', JSON.stringify(cart));
+                window.dispatchEvent(new Event('cartUpdated'));
+
+                // Restaurer le bouton
+                button.innerHTML = originalText;
+                button.disabled = false;
+
+                // Notification
+                showNotification('Produit ajouté au panier !', 'success');
+            }, 500);
+        }
+
+        function showQuickView(productId) {
+            // Charger le contenu du produit en modal
+            fetch(`/api/products/${productId}`)
+                .then(response => response.json())
+                .then(product => {
+                    document.getElementById('quickViewContent').innerHTML = `
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <img src="${product.imageUrl || '/images/placeholder.jpg'}"
+                                         class="img-fluid rounded" alt="${product.name}">
+                                </div>
+                                <div class="col-md-6">
+                                    <h4>${product.name}</h4>
+                                    <p class="text-muted">${product.category.name}</p>
+                                    <p>${product.description}</p>
+                                    <h3 class="text-primary">${product.price} DH</h3>
+                                    <p class="text-muted">Stock: ${product.stock}</p>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-primary add-to-cart" data-product-id="${product.id}">
+                                            <i class="fas fa-cart-plus"></i> Ajouter au panier
+                                        </button>
+                                        <a href="/product/${product.id}" class="btn btn-outline-primary">
+                                            Voir tous les détails
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    new bootstrap.Modal(document.getElementById('quickViewModal')).show();
+                })
+                .catch(error => {
+                    console.error('Erreur:', error);
+                    showNotification('Erreur lors du chargement', 'error');
+                });
+        }
+
+        function toggleWishlist(productId, button) {
+            const icon = button.querySelector('i');
+            const isInWishlist = icon.classList.contains('fas');
+
+            if (isInWishlist) {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                button.title = 'Ajouter aux favoris';
+                showNotification('Retiré des favoris', 'info');
+            } else {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                button.title = 'Retirer des favoris';
+                showNotification('Ajouté aux favoris', 'success');
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'success' ? 'success' : type === 'error' ? 'danger' : 'info'} position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    ${message}
+                    <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+                `;
+
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+    });
+</script>
+
+<style>
+    /* Styles spécifiques à la page produits */
+    .product-card {
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .product-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-image {
+        transform: scale(1.05);
+    }
+
+    .product-actions {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+    }
+
+    .product-card:hover .product-actions {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .product-actions .btn {
+        margin-bottom: 5px;
+        display: block;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .breadcrumb {
+        background: none;
+        padding: 0;
+    }
+
+    .breadcrumb-item a {
+        color: var(--primary-color);
+        text-decoration: none;
+    }
+
+    .object-cover {
+        object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+        .product-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .col-lg-3 {
+            margin-bottom: 2rem;
+        }
+    }
+</style>
+</body>
+</html>

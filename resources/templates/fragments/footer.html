@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<footer th:fragment="footer" class="main-footer">
+    <div class="container">
+        <div class="footer-content">
+            <!-- À propos -->
+            <div class="footer-section">
+                <h5><i class="fas fa-store me-2"></i>Outiland Technology</h5>
+                <p class="text-muted">
+                    Votre partenaire de confiance pour le matériel informatique,
+                    la sécurité électronique et le bricolage tech au Maroc.
+                </p>
+                <div class="social-links mt-3">
+                    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Catégories -->
+            <div class="footer-section">
+                <h5><i class="fas fa-th-large me-2"></i>Nos Produits</h5>
+                <a th:href="@{/products(category='informatique')}">
+                    <i class="fas fa-laptop me-2"></i>Informatique
+                </a>
+                <a th:href="@{/products(category='securite')}">
+                    <i class="fas fa-shield-alt me-2"></i>Sécurité
+                </a>
+                <a th:href="@{/products(category='bricolage')}">
+                    <i class="fas fa-tools me-2"></i>Bricolage Tech
+                </a>
+                <a th:href="@{/products}">
+                    <i class="fas fa-box me-2"></i>Tous les produits
+                </a>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-section">
+                <h5><i class="fas fa-headset me-2"></i>Support Client</h5>
+                <a th:href="@{/contact}">
+                    <i class="fas fa-envelope me-2"></i>Nous contacter
+                </a>
+                <a href="#" th:href="@{/help}">
+                    <i class="fas fa-question-circle me-2"></i>Centre d'aide
+                </a>
+                <a href="#" th:href="@{/warranty}">
+                    <i class="fas fa-shield-check me-2"></i>Garantie
+                </a>
+                <a href="#" th:href="@{/shipping}">
+                    <i class="fas fa-truck me-2"></i>Livraison
+                </a>
+                <a href="#" th:href="@{/returns}">
+                    <i class="fas fa-undo me-2"></i>Retours
+                </a>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-section">
+                <h5><i class="fas fa-map-marker-alt me-2"></i>Contact</h5>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Casablanca, Maroc</p>
+                    <p><i class="fas fa-phone me-2"></i> +212 5XX XXX XXX</p>
+                    <p><i class="fas fa-envelope me-2"></i> contact@outiland.ma</p>
+                    <p><i class="fas fa-clock me-2"></i> Lun-Ven: 9h-18h<br><span class="ms-4">Sam: 9h-16h</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Séparateur -->
+        <hr class="footer-divider">
+
+        <!-- Bas du footer -->
+        <div class="footer-bottom">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">
+                        &copy; 2024 <strong>Outiland Technology</strong>. Tous droits réservés.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="footer-links">
+                        <a href="#" th:href="@{/privacy}">Confidentialité</a>
+                        <span class="mx-2">|</span>
+                        <a href="#" th:href="@{/terms}">Conditions</a>
+                        <span class="mx-2">|</span>
+                        <a href="#" th:href="@{/sitemap}">Plan du site</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton retour en haut -->
+    <button id="backToTop" class="back-to-top" title="Retour en haut">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+</footer>
+
+<!-- Scripts -->
+<div th:fragment="scripts">
+    <!-- jQuery -->
+    <script th:src="@{/webjars/jquery/3.7.1/jquery.min.js}"></script>
+
+    <!-- Bootstrap -->
+    <script th:src="@{/webjars/bootstrap/5.3.2/js/bootstrap.bundle.min.js}"></script>
+
+    <!-- Scripts personnalisés -->
+    <script th:src="@{/js/main.js}"></script>
+    <script th:src="@{/js/cart.js}"></script>
+
+    <!-- Script du footer -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Bouton retour en haut
+            const backToTop = document.getElementById('backToTop');
+
+            if (backToTop) {
+                // Afficher/masquer le bouton selon le scroll
+                window.addEventListener('scroll', function() {
+                    if (window.pageYOffset > 300) {
+                        backToTop.classList.add('show');
+                    } else {
+                        backToTop.classList.remove('show');
+                    }
+                });
+
+                // Action du clic
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // Animation des liens footer
+            document.querySelectorAll('.footer-section a').forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(5px)';
+                });
+
+                link.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+
+            // Effet hover sur les icônes sociales
+            document.querySelectorAll('.social-links a').forEach(social => {
+                social.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.1)';
+                });
+
+                social.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</div>
+
+<style>
+    /* Styles spécifiques au footer */
+    .main-footer {
+        background: linear-gradient(135deg, var(--secondary-color) 0%, #34495e 100%);
+        color: white;
+        padding: 50px 0 20px;
+        margin-top: 60px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .main-footer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-color), var(--blue-primary));
+    }
+
+    .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+
+    .footer-section h5 {
+        color: white;
+        margin-bottom: 20px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--primary-color);
+    }
+
+    .footer-section a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        padding: 5px 0;
+    }
+
+    .footer-section a:hover {
+        color: var(--primary-color);
+        transform: translateX(5px);
+    }
+
+    .footer-section a i {
+        width: 20px;
+        margin-right: 8px;
+    }
+
+    .contact-info p {
+        margin-bottom: 10px;
+        color: rgba(255, 255, 255, 0.8);
+        display: flex;
+        align-items: flex-start;
+    }
+
+    .contact-info i {
+        color: var(--primary-color);
+        margin-right: 10px;
+        margin-top: 2px;
+        width: 16px;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .social-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        transition: var(--transition);
+        margin-bottom: 0;
+    }
+
+    .social-links a:hover {
+        background: var(--primary-color);
+        transform: translateY(-3px) scale(1.1);
+        box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+    }
+
+    .footer-divider {
+        border: none;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        margin: 30px 0;
+    }
+
+    .footer-bottom {
+        padding-top: 20px;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .footer-links {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .footer-links a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        transition: var(--transition);
+        font-size: 14px;
+    }
+
+    .footer-links a:hover {
+        color: var(--primary-color);
+    }
+
+    .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: var(--transition);
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    }
+
+    .back-to-top.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+        background: var(--primary-dark);
+        transform: translateY(-3px) scale(1.1);
+        box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .footer-content {
+            grid-template-columns: 1fr;
+            gap: 30px;
+            text-align: center;
+        }
+
+        .footer-section a {
+            justify-content: center;
+        }
+
+        .contact-info p {
+            justify-content: center;
+        }
+
+        .social-links {
+            justify-content: center;
+        }
+
+        .footer-bottom {
+            text-align: center;
+        }
+
+        .footer-links {
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .back-to-top {
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .main-footer {
+            padding: 30px 0 15px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            gap: 20px;
+        }
+
+        .footer-section h5 {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .footer-section a {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .social-links a {
+            width: 35px;
+            height: 35px;
+        }
+    }
+</style>
+</html>

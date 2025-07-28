@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head"></head>
+<body>
+<!-- Header -->
+<header th:replace="fragments/header :: header"></header>
+
+<div class="container py-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/}">Accueil</a></li>
+            <li class="breadcrumb-item"><a th:href="@{/cart}">Panier</a></li>
+            <li class="breadcrumb-item active">Commande</li>
+        </ol>
+    </nav>
+
+    <!-- Titre et étapes -->
+    <div class="text-center mb-5">
+        <h1 class="h2 mb-3">Finaliser ma commande</h1>
+
+        <!-- Indicateur d'étapes -->
+        <div class="checkout-steps">
+            <div class="step active">
+                <div class="step-number">1</div>
+                <div class="step-label">Informations</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-label">Livraison</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-label">Paiement</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-label">Confirmation</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Formulaire de commande -->
+        <div class="col-lg-8">
+            <form id="checkoutForm" class="needs-validation" novalidate>
+                <!-- Étape 1: Informations personnelles -->
+                <div class="checkout-section active" id="step1">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-user me-2"></i>1. Informations personnelles
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label">Prénom *</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                    <div class="invalid-feedback">
+                                        Veuillez entrer votre prénom.
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Nom *</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                    <div class="invalid-feedback">
+                                        Veuillez entrer votre nom.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                    <div class="invalid-feedback">
+                                        Veuillez entrer un email valide.
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">Téléphone *</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                    <div class="invalid-feedback">
+                                        Veuillez entrer votre numéro de téléphone.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Connexion ou création de compte -->
+                            <div class="alert alert-info">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="createAccount">
+                                    <label class="form-check-label" for="createAccount">
+                                        Créer un compte pour des commandes plus rapides
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Étape 2: Adresse de livraison -->
+                <div class="checkout-section" id="step2">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-truck me-2"></i>2. Adresse de livraison
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Adresse *</label>
+                                <input type="text" class="form-control" id="address"
+                                       placeholder="Numéro et nom de rue" required>
+                                <div class="invalid-feedback">
+                                    Veuillez entrer votre adresse.
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="city" class="form-label">Ville *</label>
+                                    <select class="form-select" id="city" required>
+                                        <option value="">Sélectionner une ville</option>
+                                        <option value="casablanca">Casablanca</option>
+                                        <option value="rabat">Rabat</option>
+                                        <option value="marrakech">Marrakech</option>
+                                        <option value="fes">Fès</option>
+                                        <option value="tanger">Tanger</option>
+                                        <option value="agadir">Agadir</option>
+                                        <option value="meknes">Meknès</option>
+                                        <option value="oujda">Oujda</option>
+                                        <option value="kenitra">Kénitra</option>
+                                        <option value="tetouan">Tétouan</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Veuillez sélectionner votre ville.
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="postalCode" class="form-label">Code postal</label>
+                                    <input type="text" class="form-control" id="postalCode"
+                                           placeholder="Ex: 20000">
+                                </div>
+                            </div>
+
+                            <!-- Options de livraison -->
+                            <h6 class="mt-4 mb-3">Options de livraison</h6>
+                            <div class="delivery-options">
+                                <div class="form-check delivery-option">
+                                    <input class="form-check-input" type="radio" name="delivery"
+                                           id="standard" value="standard" checked>
+                                    <label class="form-check-label w-100" for="standard">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <strong>Livraison standard</strong><br>
+                                                <small class="text-muted">2-3 jours ouvrables</small>
+                                            </div>
+                                            <span class="delivery-price" id="standardPrice">30 DH</span>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="form-check delivery-option">
+                                    <input class="form-check-input" type="radio" name="delivery"
+                                           id="express" value="express">
+                                    <label class="form-check-label w-100" for="express">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <strong>Livraison express</strong><br>
+                                                <small class="text-muted">24-48h</small>
+                                            </div>
+                                            <span class="delivery-price">60 DH</span>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="form-check delivery-option">
+                                    <input class="form-check-input" type="radio" name="delivery"
+                                           id="pickup" value="pickup">
+                                    <label class="form-check-label w-100" for="pickup">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <strong>Retrait en magasin</strong><br>
+                                                <small class="text-muted">Disponible aujourd'hui</small>
+                                            </div>
+                                            <span class="delivery-price text-success">Gratuit</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Étape 3: Paiement -->
+                <div class="checkout-section" id="step3">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-credit-card me-2"></i>3. Mode de paiement
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="payment-options">
+                                <div class="form-check payment-option">
+                                    <input class="form-check-input" type="radio" name="payment"
+                                           id="cash" value="cash" checked>
+                                    <label class="form-check-label w-100" for="cash">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-money-bill-wave fa-2x text-success me-3"></i>
+                                            <div>
+                                                <strong>Paiement à la livraison</strong><br>
+                                                <small class="text-muted">Payez en espèces lors de la réception</small>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="form-check payment-option">
+                                    <input class="form-check-input" type="radio" name="payment"
+                                           id="card" value="card">
+                                    <label class="form-check-label w-100" for="card">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-credit-card fa-2x text-primary me-3"></i>
+                                            <div>
+                                                <strong>Carte bancaire</strong><br>
+                                                <small class="text-muted">Paiement sécurisé en ligne</small>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="form-check payment-option">
+                                    <input class="form-check-input" type="radio" name="payment"
+                                           id="transfer" value="transfer">
+                                    <label class="form-check-label w-100" for="transfer">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-university fa-2x text-info me-3"></i>
+                                            <div>
+                                                <strong>Virement bancaire</strong><br>
+                                                <small class="text-muted">Virement sur notre compte</small>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Détails de la carte (masqué par défaut) -->
+                            <div id="cardDetails" class="mt-4" style="display: none;">
+                                <h6>Informations de paiement</h6>
+                                <div class="row">
+                                    <div class="col-md-8 mb-3">
+                                        <label for="cardNumber" class="form-label">Numéro de carte</label>
+                                        <input type="text" class="form-control" id="cardNumber"
+                                               placeholder="1234 5678 9012 3456">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="cardCVC" class="form-label">CVC</label>
+                                        <input type="text" class="form-control" id="cardCVC"
+                                               placeholder="123">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cardExpiry" class="form-label">Date d'expiration</label>
+                                        <input type="text" class="form-control" id="cardExpiry"
+                                               placeholder="MM/AA">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cardName" class="form-label">Nom sur la carte</label>
+                                        <input type="text" class="form-control" id="cardName"
+                                               placeholder="Nom complet">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Étape 4: Confirmation -->
+                <div class="checkout-section" id="step4">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-check me-2"></i>4. Confirmation
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-success">
+                                <h6><i class="fas fa-check-circle me-2"></i>Commande validée !</h6>
+                                <p class="mb-0">Votre commande a été enregistrée avec succès.
+                                    Vous recevrez un email de confirmation dans quelques minutes.</p>
+                            </div>
+
+                            <div class="order-summary-final">
+                                <h6>Récapitulatif de votre commande</h6>
+                                <div id="finalOrderDetails">
+                                    <!-- Contenu généré par JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boutons de navigation -->
+                <div class="checkout-navigation">
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-secondary" id="prevBtn"
+                                onclick="changeStep(-1)" style="display: none;">
+                            <i class="fas fa-arrow-left me-2"></i>Précédent
+                        </button>
+                        <button type="button" class="btn btn-primary" id="nextBtn"
+                                onclick="changeStep(1)">
+                            Suivant<i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                        <button type="button" class="btn btn-success" id="confirmBtn"
+                                onclick="confirmOrder()" style="display: none;">
+                            <i class="fas fa-check me-2"></i>Confirmer la commande
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Résumé de commande (sticky) -->
+        <div class="col-lg-4">
+            <div class="card sticky-top" style="top: 100px;">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-shopping-cart me-2"></i>Résumé de commande
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <!-- Articles -->
+                    <div id="orderItems" class="mb-3">
+                        <!-- Généré par JavaScript -->
+                    </div>
+
+                    <!-- Totaux -->
+                    <hr>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Sous-total:</span>
+                        <span id="checkoutSubtotal">0 DH</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Livraison:</span>
+                        <span id="checkoutShipping">0 DH</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2" id="promoLine" style="display: none;">
+                        <span>Code promo:</span>
+                        <span id="checkoutPromo" class="text-success">-0 DH</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3">
+                        <strong>Total:</strong>
+                        <strong id="checkoutTotal" class="text-primary">0 DH</strong>
+                    </div>
+
+                    <!-- Sécurité -->
+                    <div class="security-badges text-center">
+                        <small class="text-muted d-block mb-2">
+                            <i class="fas fa-lock me-1"></i>
+                            Paiement 100% sécurisé
+                        </small>
+                        <div class="d-flex justify-content-center gap-2">
+                            <img src="/images/ssl-badge.png" alt="SSL" height="30"
+                                 onerror="this.style.display='none'">
+                            <img src="/images/visa-badge.png" alt="Visa" height="30"
+                                 onerror="this.style.display='none'">
+                            <img src="/images/mastercard-badge.png" alt="MasterCard" height="30"
+                                 onerror="this.style.display='none'">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<!-- Scripts -->
+<div th:replace="fragments/footer :: scripts"></div>
+<div th:replace="fragments/header :: header-scripts"></div>
+
+<script>
+    let currentStep = 1;
+    let cart = [];
+    let orderData = {};
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadCart();
+        updateOrderSummary();
+        initializeForm();
+
+        // Gestion des options de paiement
+        document.querySelectorAll('input[name="payment"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const cardDetails = document.getElementById('cardDetails');
+                cardDetails.style.display = this.value === 'card' ? 'block' : 'none';
+            });
+        });
+
+        // Gestion des options de livraison
+        document.querySelectorAll('input[name="delivery"]').forEach(radio => {
+            radio.addEventListener('change', updateOrderSummary);
+        });
+    });
+
+    function loadCart() {
+        cart = JSON.parse(localStorage.getItem('outiland_cart') || '[]');
+        if (cart.length === 0) {
+            alert('Votre panier est vide. Redirection vers la boutique...');
+            window.location.href = '/products';
+        }
+    }
+
+    function updateOrderSummary() {
+        const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+
+        // Coût de livraison
+        const deliveryOption = document.querySelector('input[name="delivery"]:checked');
+        let shippingCost = 0;
+        if (deliveryOption) {
+            switch (deliveryOption.value) {
+                case 'standard':
+                    shippingCost = subtotal >= 500 ? 0 : 30;
+                    document.getElementById('standardPrice').textContent = shippingCost === 0 ? 'Gratuit' : '30 DH';
+                    break;
+                case 'express':
+                    shippingCost = 60;
+                    break;
+                case 'pickup':
+                    shippingCost = 0;
+                    break;
+            }
+        }
+
+        const total = subtotal + shippingCost;
+
+        // Mise à jour de l'affichage
+        document.getElementById('checkoutSubtotal').textContent = formatPrice(subtotal);
+        document.getElementById('checkoutShipping').textContent = formatPrice(shippingCost);
+        document.getElementById('checkoutTotal').textContent = formatPrice(total);
+
+        // Articles
+        updateOrderItems();
+    }
+
+    function updateOrderItems() {
+        const container = document.getElementById('orderItems');
+        container.innerHTML = cart.map(item => `
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="d-flex align-items-center">
+                        <img src="${item.image || '/images/placeholder.jpg'}"
+                             class="me-2 rounded"
+                             style="width: 40px; height: 40px; object-fit: cover;">
+                        <div>
+                            <small class="fw-bold">${item.name}</small><br>
+                            <small class="text-muted">Qté: ${item.quantity}</small>
+                        </div>
+                    </div>
+                    <small class="fw-bold">${formatPrice(item.price * item.quantity)}</small>
+                </div>
+            `).join('');
+    }
+
+    function initializeForm() {
+        // Préremplir avec les données utilisateur si connecté
+        // Ceci serait normalement fait côté serveur
+    }
+
+    function changeStep(direction) {
+        if (direction === 1 && !validateCurrentStep()) {
+            return;
+        }
+
+        const currentSection = document.getElementById(`step${currentStep}`);
+        const currentStepIndicator = document.querySelector(`.step:nth-child(${currentStep * 2 - 1})`);
+
+        if (direction === 1 && currentStep < 4) {
+            currentStep++;
+        } else if (direction === -1 && currentStep > 1) {
+            currentStep--;
+        } else {
+            return;
+        }
+
+        // Masquer la section actuelle
+        currentSection.classList.remove('active');
+        currentStepIndicator.classList.remove('active');
+
+        // Afficher la nouvelle section
+        const newSection = document.getElementById(`step${currentStep}`);
+        const newStepIndicator = document.querySelector(`.step:nth-child(${currentStep * 2 - 1})`);
+
+        setTimeout(() => {
+            newSection.classList.add('active');
+            newStepIndicator.classList.add('active');
+        }, 300);
+
+        updateNavigationButtons();
+
+        if (currentStep === 4) {
+            showFinalSummary();
+        }
+    }
+
+    function validateCurrentStep() {
+        const currentSection = document.getElementById(`step${currentStep}`);
+        const form = document.getElementById('checkoutForm');
+
+        const inputs = currentSection.querySelectorAll('input[required], select[required]');
+        let isValid = true;
+
+        inputs.forEach(input => {
+            if (!input.value.trim()) {
+                input.classList.add('is-invalid');
+                isValid = false;
+            } else {
+                input.classList.remove('is-invalid');
+                input.classList.add('is-valid');
+            }
+        });
+
+        // Validation spécifique pour l'email
+        const emailInput = document.getElementById('email');
+        if (emailInput && emailInput.value) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailInput.value)) {
+                emailInput.classList.add('is-invalid');
+                isValid = false;
+            }
+        }
+
+        return isValid;
+    }
+
+    function updateNavigationButtons() {
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const confirmBtn = document.getElementById('confirmBtn');
+
+        prevBtn.style.display = currentStep > 1 ? 'block' : 'none';
+        nextBtn.style.display = currentStep < 4 ? 'block' : 'none';
+        confirmBtn.style.display = currentStep === 4 ? 'block' : 'none';
+
+        if (currentStep === 3) {
+            nextBtn.innerHTML = 'Valider<i class="fas fa-check ms-2"></i>';
+        } else {
+            nextBtn.innerHTML = 'Suivant<i class="fas fa-arrow-right ms-2"></i>';
+        }
+    }
+
+    function showFinalSummary() {
+        const container = document.getElementById('finalOrderDetails');
+
+        // Récupérer les données du formulaire
+        const formData = {
+            firstName: document.getElementById('firstName').value,
+            lastName: document.getElementById('lastName').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            address: document.getElementById('address').value,
+            city: document.getElementById('city').value,
+            delivery: document.querySelector('input[name="delivery"]:checked').value,
+            payment: document.querySelector('input[name="payment"]:checked').value
+        };
+
+        const deliveryLabels = {
+            'standard': 'Livraison standard (2-3 jours)',
+            'express': 'Livraison express (24-48h)',
+            'pickup': 'Retrait en magasin'
+        };
+
+        const paymentLabels = {
+            'cash': 'Paiement à la livraison',
+            'card': 'Carte bancaire',
+            'transfer': 'Virement bancaire'
+        };
+
+        container.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Informations client</h6>
+                        <p class="mb-1"><strong>${formData.firstName} ${formData.lastName}</strong></p>
+                        <p class="mb-1">${formData.email}</p>
+                        <p class="mb-1">${formData.phone}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Livraison</h6>
+                        <p class="mb-1">${formData.address}</p>
+                        <p class="mb-1">${formData.city}</p>
+                        <p class="mb-1"><strong>${deliveryLabels[formData.delivery]}</strong></p>
+                    </div>
+                </div>
+                <hr>
+                <h6>Mode de paiement</h6>
+                <p>${paymentLabels[formData.payment]}</p>
+            `;
+
+        orderData = { ...formData, cart, total: calculateTotal() };
+    }
+
+    function calculateTotal() {
+        const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+        const deliveryOption = document.querySelector('input[name="delivery"]:checked');
+        let shippingCost = 0;
+
+        if (deliveryOption) {
+            switch (deliveryOption.value) {
+                case 'standard':
+                    shippingCost = subtotal >= 500 ? 0 : 30;
+                    break;
+                case 'express':
+                    shippingCost = 60;
+                    break;
+                case 'pickup':
+                    shippingCost = 0;
+                    break;
+            }
+        }
+
+        return subtotal + shippingCost;
+    }
+
+    function confirmOrder() {
+        const confirmBtn = document.getElementById('confirmBtn');
+        const originalText = confirmBtn.innerHTML;
+
+        confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Traitement...';
+        confirmBtn.disabled = true;
+
+        // Simuler l'envoi de la commande
+        setTimeout(() => {
+            // Ici, vous enverriez les données au serveur
+            console.log('Données de commande:', orderData);
+
+            // Vider le panier
+            localStorage.removeItem('outiland_cart');
+            window.dispatchEvent(new Event('cartUpdated'));
+
+            // Rediriger vers une page de confirmation
+            showSuccessMessage();
+
+            setTimeout(() => {
+                window.location.href = '/order-confirmation?orderId=' + generateOrderId();
+            }, 3000);
+
+        }, 2000);
+    }
+
+    function generateOrderId() {
+        return 'ORD' + Date.now();
+    }
+
+    function showSuccessMessage() {
+        const notification = document.createElement('div');
+        notification.className = 'alert alert-success position-fixed';
+        notification.style.cssText = 'top: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; min-width: 400px;';
+        notification.innerHTML = `
+                <div class="text-center">
+                    <i class="fas fa-check-circle fa-2x mb-2"></i>
+                    <h5>Commande confirmée !</h5>
+                    <p class="mb-0">Redirection vers la confirmation...</p>
+                </div>
+            `;
+
+        document.body.appendChild(notification);
+    }
+
+    function formatPrice(price) {
+        return new Intl.NumberFormat('fr-MA', {
+            style: 'currency',
+            currency: 'MAD',
+            minimumFractionDigits: 0
+        }).format(price).replace('MAD', 'DH');
+    }
+</script>
+
+<style>
+    /* Styles du checkout */
+    .checkout-steps {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 2rem 0;
+    }
+
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        opacity: 0.5;
+        transition: opacity 0.3s ease;
+    }
+
+    .step.active {
+        opacity: 1;
+    }
+
+    .step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .step.active .step-number {
+        background: var(--primary-color);
+        color: white;
+    }
+
+    .step-line {
+        width: 100px;
+        height: 2px;
+        background: #e9ecef;
+        margin: 0 1rem;
+    }
+
+    .step-label {
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .checkout-section {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .checkout-section.active {
+        display: block;
+        opacity: 1;
+    }
+
+    .delivery-option,
+    .payment-option {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .delivery-option:hover,
+    .payment-option:hover {
+        border-color: var(--primary-color);
+        background-color: rgba(255, 107, 53, 0.05);
+    }
+
+    .delivery-option input:checked + label,
+    .payment-option input:checked + label {
+        border-color: var(--primary-color);
+        background-color: rgba(255, 107, 53, 0.1);
+    }
+
+    .delivery-price {
+        font-weight: bold;
+        color: var(--primary-color);
+    }
+
+    .security-badges img {
+        filter: grayscale(100%);
+        opacity: 0.7;
+        transition: all 0.3s ease;
+    }
+
+    .security-badges img:hover {
+        filter: grayscale(0%);
+        opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+        .checkout-steps {
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .step-line {
+            display: none;
+        }
+
+        .step {
+            flex: 1 1 auto;
+        }
+
+        .checkout-navigation .d-flex {
+            flex-direction: column;
+            gap: 1rem;
+        }
+    }
+</style>
+</body>
+</html>
