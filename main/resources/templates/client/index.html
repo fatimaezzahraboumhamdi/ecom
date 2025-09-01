@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head"></head>
+<body>
+<!-- Header -->
+<header th:replace="fragments/header :: header"></header>
+
+<!-- Section Promotionnelle avec image agrandie -->
+<section class="promo-section">
+    <div class="promo-background">
+        <div class="container">
+            <div class="promo-content">
+                <div class="promo-image-container">
+                    <img th:src="@{/images/Materiel-info.png}"
+                         onerror="this.src='https://via.placeholder.com/1000x250/3498db/ffffff?text=VOTRE+PARTENAIRE+TECHNOLOGIQUE+-+OUTILAND+TECHNOLOGY'"
+                         alt="Votre partenaire technologique "
+                         class="promo-banner-img">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="promo-pattern"></div>
+</section>
+
+
+
+<!-- Section Hero -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Bienvenue chez Outiland Technology</h1>
+            <p class="hero-subtitle">Votre partenaire technologique de confiance au Maroc</p>
+
+            <div class="hero-categories">
+                <div class="hero-category" data-aos="fade-up" data-aos-delay="100">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3 class="category-title">Informatique</h3>
+                    <p class="category-desc">Ordinateurs, composants et périphériques de haute qualité</p>
+                    <a th:href="@{/products?category=informatique}" class="category-link">
+                        Découvrir <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="hero-category" data-aos="fade-up" data-aos-delay="200">
+                    <div class="category-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="category-title">Sécurité</h3>
+                    <p class="category-desc">Solutions de surveillance et systèmes d'alarme professionnels</p>
+                    <a th:href="@{/products?category=securite}" class="category-link">
+                        Découvrir <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="hero-category" data-aos="fade-up" data-aos-delay="300">
+                    <div class="category-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="category-title">Bricolage Tech</h3>
+                    <p class="category-desc">Outils électroniques et composants pour passionnés</p>
+                    <a th:href="@{/products?category=bricolage}" class="category-link">
+                        Découvrir <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Section Produits Vedettes -->
+<section class="products-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">Nos Produits Vedettes</h2>
+            <p class="section-subtitle">Découvrez notre sélection de produits technologiques de qualité</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Produit 1 -->
+            <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="product-badge">-15%</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&h=200&fit=crop"
+                         alt="HP Pavilion 15">
+                    <div class="product-overlay">
+                        <button class="quick-view-btn" onclick="quickView(1)">
+                            <i class="fas fa-eye"></i> Aperçu rapide
+                        </button>
+                    </div>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Ordinateurs Portables</div>
+                    <h6 class="product-title">Ordinateur Portable HP Pavilion 15</h6>
+                    <p class="product-desc">Intel Core i5, 8GB RAM, 512GB SSD</p>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5)</span>
+                    </div>
+                    <div class="product-pricing">
+                        <span class="current-price">7 650 DH</span>
+                        <span class="old-price">9 000 DH</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" onclick="addToCart(1)">
+                            <i class="fas fa-cart-plus"></i>
+                            Ajouter au panier
+                        </button>
+                        <button class="wishlist-btn" onclick="addToWishlist(1)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produit 2 -->
+            <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="product-badge">-20%</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=300&h=200&fit=crop"
+                         alt="Dell OptiPlex">
+                    <div class="product-overlay">
+                        <button class="quick-view-btn" onclick="quickView(2)">
+                            <i class="fas fa-eye"></i> Aperçu rapide
+                        </button>
+                    </div>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">PC de Bureau</div>
+                    <h6 class="product-title">PC de Bureau Dell OptiPlex</h6>
+                    <p class="product-desc">Intel Core i7, 16GB RAM, 1TB HDD</p>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(4.0)</span>
+                    </div>
+                    <div class="product-pricing">
+                        <span class="current-price">4 800 DH</span>
+                        <span class="old-price">6 000 DH</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" onclick="addToCart(2)">
+                            <i class="fas fa-cart-plus"></i>
+                            Ajouter au panier
+                        </button>
+                        <button class="wishlist-btn" onclick="addToWishlist(2)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produit 3 -->
+            <div class="product-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="product-badge">-25%</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=300&h=200&fit=crop"
+                         alt="Mémoire RAM DDR4">
+                    <div class="product-overlay">
+                        <button class="quick-view-btn" onclick="quickView(3)">
+                            <i class="fas fa-eye"></i> Aperçu rapide
+                        </button>
+                    </div>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Composants</div>
+                    <h6 class="product-title">Mémoire RAM DDR4 16GB</h6>
+                    <p class="product-desc">Corsair Vengeance LPX 3200MHz</p>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(5.0)</span>
+                    </div>
+                    <div class="product-pricing">
+                        <span class="current-price">750 DH</span>
+                        <span class="old-price">1 000 DH</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" onclick="addToCart(3)">
+                            <i class="fas fa-cart-plus"></i>
+                            Ajouter au panier
+                        </button>
+                        <button class="wishlist-btn" onclick="addToWishlist(3)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produit 4 -->
+            <div class="product-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="product-badge">-22%</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=200&fit=crop"
+                         alt="Caméra IP 4K Surveillance">
+                    <div class="product-overlay">
+                        <button class="quick-view-btn" onclick="quickView(4)">
+                            <i class="fas fa-eye"></i> Aperçu rapide
+                        </button>
+                    </div>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Sécurité</div>
+                    <h6 class="product-title">Caméra IP 4K Surveillance</h6>
+                    <p class="product-desc">Vision nocturne, WiFi, détection mouvement</p>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.7)</span>
+                    </div>
+                    <div class="product-pricing">
+                        <span class="current-price">1 170 DH</span>
+                        <span class="old-price">1 500 DH</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" onclick="addToCart(4)">
+                            <i class="fas fa-cart-plus"></i>
+                            Ajouter au panier
+                        </button>
+                        <button class="wishlist-btn" onclick="addToWishlist(4)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produit 5 -->
+            <div class="product-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="product-badge">-30%</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=300&h=200&fit=crop"
+                         alt="Clavier Mécanique Gaming">
+                    <div class="product-overlay">
+                        <button class="quick-view-btn" onclick="quickView(5)">
+                            <i class="fas fa-eye"></i> Aperçu rapide
+                        </button>
+                    </div>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Périphériques</div>
+                    <h6 class="product-title">Clavier Mécanique Gaming</h6>
+                    <p class="product-desc">RGB, Switches Blue, Anti-ghosting</p>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(4.2)</span>
+                    </div>
+                    <div class="product-pricing">
+                        <span class="current-price">420 DH</span>
+                        <span class="old-price">600 DH</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" onclick="addToCart(5)">
+                            <i class="fas fa-cart-plus"></i>
+                            Ajouter au panier
+                        </button>
+                        <button class="wishlist-btn" onclick="addToWishlist(5)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produit 6 -->
+            <div class="product-card" data-aos="fade-up" data-aos-delay="600">
+                <div class="product-badge">-18%</div>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=300&h=200&fit=crop"
+                         alt="Kit Vidéosurveillance">
+                    <div class="product-overlay">
+                        <button class="quick-view-btn" onclick="quickView(6)">
+                            <i class="fas fa-eye"></i> Aperçu rapide
+                        </button>
+                    </div>
+                </div>
+                <div class="product-content">
+                    <div class="product-category">Kits Sécurité</div>
+                    <h6 class="product-title">Kit Vidéosurveillance 8 Caméras</h6>
+                    <p class="product-desc">DVR 8 canaux, disque dur 1TB inclus</p>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.6)</span>
+                    </div>
+                    <div class="product-pricing">
+                        <span class="current-price">4 920 DH</span>
+                        <span class="old-price">6 000 DH</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" onclick="addToCart(6)">
+                            <i class="fas fa-cart-plus"></i>
+                            Ajouter au panier
+                        </button>
+                        <button class="wishlist-btn" onclick="addToWishlist(6)">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bouton Voir Plus -->
+        <div class="view-more-section" data-aos="fade-up">
+            <a th:href="@{/products}" class="view-more-btn">
+                <i class="fas fa-eye"></i>
+                Voir tous les produits
+            </a>
+            <p class="view-more-text">Plus de 500 produits disponibles en ligne</p>
+        </div>
+    </div>
+</section>
+
+<!-- Section Services -->
+<section class="services-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">Nos Services</h2>
+            <p class="section-subtitle">Des services de qualité pour vous accompagner</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h4 class="service-title">Livraison Rapide</h4>
+                <p class="service-desc">Livraison gratuite à partir de 500 DH. Express en 24h dans tout le Maroc.</p>
+            </div>
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <h4 class="service-title">Installation</h4>
+                <p class="service-desc">Service d'installation et de configuration par nos techniciens experts.</p>
+            </div>
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h4 class="service-title">Support 24/7</h4>
+                <p class="service-desc">Assistance technique disponible 24h/24 et 7j/7 pour tous vos besoins.</p>
+            </div>
+
+            <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="service-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h4 class="service-title">Garantie Étendue</h4>
+                <p class="service-desc">Garantie constructeur étendue jusqu'à 3 ans sur tous nos produits.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Marques Partenaires -->
+<section class="brands-section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="section-title">Nos Marques Partenaires</h2>
+            <p class="section-subtitle">Nous travaillons avec les plus grandes marques technologiques</p>
+        </div>
+
+        <div class="brands-slider" data-aos="fade-up">
+            <div class="brand-item">
+                <img src="https://via.placeholder.com/150x80/ffffff/666666?text=HP" alt="HP">
+            </div>
+            <div class="brand-item">
+                <img src="https://via.placeholder.com/150x80/ffffff/666666?text=DELL" alt="Dell">
+            </div>
+            <div class="brand-item">
+                <img src="https://via.placeholder.com/150x80/ffffff/666666?text=LENOVO" alt="Lenovo">
+            </div>
+            <div class="brand-item">
+                <img src="https://via.placeholder.com/150x80/ffffff/666666?text=ASUS" alt="Asus">
+            </div>
+            <div class="brand-item">
+                <img src="https://via.placeholder.com/150x80/ffffff/666666?text=MSI" alt="MSI">
+            </div>
+            <div class="brand-item">
+                <img src="https://via.placeholder.com/150x80/ffffff/666666?text=CORSAIR" alt="Corsair">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Footer -->
+<footer th:replace="fragments/footer :: footer"></footer>
+
+<!-- Scripts -->
+<div th:replace="fragments/footer :: scripts"></div>
+
+<!-- CSS Styles -->
+<style>
+    /* Variables CSS héritées du header */
+    :root {
+        --primary-color: #ff6b35;
+        --primary-dark: #e55a2b;
+        --secondary-color: #2c3e50;
+        --accent-color: #f39c12;
+        --blue-primary: #3498db;
+        --blue-dark: #2980b9;
+        --text-color: #333;
+        --text-light: #666;
+        --border-color: #e0e0e0;
+        --background-light: #f8f9fa;
+        --white: #ffffff;
+        --shadow: 0 2px 10px rgba(0,0,0,0.1);
+        --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+        --transition: all 0.3s ease;
+        --success-color: #27ae60;
+        --danger-color: #e74c3c;
+    }
+
+    /* Reset et base */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        background: var(--background-light);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    /* Section Promotionnelle avec image agrandie */
+    .promo-section {
+        position: relative;
+        background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-dark) 50%, var(--primary-color) 100%);
+        padding: 25px 0; /* Augmenté de 30px à 50px */
+        overflow: hidden;
+    }
+
+    .promo-background {
+        position: relative;
+        z-index: 2;
+    }
+
+    .promo-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 180px; /* Augmenté de 150px à 300px */
+    }
+
+    .promo-image-container {
+        max-width: 90%; /* Légèrement plus large */
+        padding: 15px; /* Plus de padding */
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        transition: var(--transition);
+    }
+
+    .promo-image-container:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .promo-banner-img {
+        width: 100%;
+        height: auto;
+        max-height: 230px; /* Augmenté de 120px à 250px */
+        object-fit: contain;
+        display: block;
+        border-radius: 15px;
+    }
+
+    .promo-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image:
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        z-index: 1;
+    }
+
+
+    /* Section Hero */
+    .hero-section {
+        background: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, rgba(52, 152, 219, 0.05) 100%);
+        padding: 80px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: var(--text-color);
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, var(--primary-color), var(--blue-primary));
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-subtitle {
+        font-size: 1.4rem;
+        color: var(--text-light);
+        margin-bottom: 3rem;
+        font-weight: 400;
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .hero-categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+        margin-top: 4rem;
+    }
+
+    .hero-category {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-category::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .hero-category:hover::before {
+        left: 100%;
+    }
+
+    .hero-category:hover {
+        transform: translateY(-15px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .category-icon {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2.5rem;
+        color: white;
+        transition: var(--transition);
+    }
+
+    .hero-category:hover .category-icon {
+        transform: scale(1.1) rotate(10deg);
+    }
+
+    .category-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--text-color);
+        margin-bottom: 1rem;
+    }
+
+    .category-desc {
+        color: var(--text-light);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+
+    .category-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+    }
+
+    .category-link:hover {
+        gap: 1rem;
+        color: var(--primary-dark);
+    }
+
+    /* Section Statistiques */
+    .stats-section {
+        background: white;
+        padding: 60px 0;
+        margin: 2rem 0;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 2rem;
+    }
+
+    .stat-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 2rem;
+        color: white;
+    }
+
+    .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        font-size: 1.1rem;
+        color: var(--text-light);
+        font-weight: 500;
+    }
+
+    /* Section Produits */
+    .products-section {
+        padding: 80px 0;
+        background: white;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .section-title {
+        font-size: 2.8rem;
+        font-weight: 700;
+        color: var(--text-color);
+        margin-bottom: 1rem;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-color), var(--blue-primary));
+        border-radius: 2px;
+    }
+
+    .section-subtitle {
+        font-size: 1.2rem;
+        color: var(--text-light);
+        font-weight: 400;
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2.5rem;
+        margin-bottom: 4rem;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        position: relative;
+        border: 1px solid var(--border-color);
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary-color);
+    }
+
+    .product-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        z-index: 2;
+        box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+    }
+
+    .product-image {
+        height: 250px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+    }
+
+    .product-card:hover .product-image img {
+        transform: scale(1.1);
+    }
+
+    .product-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: var(--transition);
+    }
+
+    .product-card:hover .product-overlay {
+        opacity: 1;
+    }
+
+    .quick-view-btn {
+        background: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 25px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .quick-view-btn:hover {
+        background: var(--primary-color);
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .product-content {
+        padding: 2rem;
+    }
+
+    .product-category {
+        font-size: 0.85rem;
+        color: var(--text-light);
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+    }
+
+    .product-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text-color);
+        margin-bottom: 0.5rem;
+        line-height: 1.4;
+    }
+
+    .product-desc {
+        color: var(--text-light);
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+        line-height: 1.5;
+    }
+
+    .product-rating {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .product-rating i {
+        color: var(--accent-color);
+        font-size: 0.9rem;
+    }
+
+    .product-rating span {
+        margin-left: 0.5rem;
+        font-size: 0.9rem;
+        color: var(--text-light);
+    }
+
+    .product-pricing {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .current-price {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--primary-color);
+    }
+
+    .old-price {
+        color: var(--text-light);
+        text-decoration: line-through;
+        font-size: 1.1rem;
+    }
+
+    .product-actions {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .add-to-cart-btn {
+        flex: 1;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        border: none;
+        color: white;
+        padding: 14px;
+        border-radius: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .add-to-cart-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+    }
+
+    .wishlist-btn {
+        width: 50px;
+        height: 50px;
+        border: 2px solid var(--border-color);
+        background: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+        color: var(--text-light);
+    }
+
+    .wishlist-btn:hover {
+        border-color: var(--danger-color);
+        color: var(--danger-color);
+        transform: scale(1.1);
+    }
+
+    .view-more-section {
+        text-align: center;
+        margin-top: 4rem;
+    }
+
+    .view-more-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: linear-gradient(135deg, var(--blue-primary), var(--blue-dark));
+        color: white;
+        text-decoration: none;
+        padding: 18px 36px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: var(--transition);
+        box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+    }
+
+    .view-more-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(52, 152, 219, 0.4);
+        color: white;
+    }
+
+    .view-more-text {
+        margin-top: 1.5rem;
+        color: var(--text-light);
+        font-size: 1rem;
+    }
+
+    /* Section Services */
+    .services-section {
+        background: var(--background-light);
+        padding: 80px 0;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2.5rem;
+    }
+
+    .service-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .service-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+        color: white;
+    }
+
+    .service-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text-color);
+        margin-bottom: 1rem;
+    }
+
+    .service-desc {
+        color: var(--text-light);
+        line-height: 1.6;
+    }
+
+    /* Section Marques */
+    .brands-section {
+        background: white;
+        padding: 60px 0;
+    }
+
+    .brands-slider {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+    }
+
+    .brand-item {
+        opacity: 0.6;
+        transition: var(--transition);
+        filter: grayscale(100%);
+    }
+
+    .brand-item:hover {
+        opacity: 1;
+        filter: grayscale(0%);
+        transform: scale(1.1);
+    }
+
+    .brand-item img {
+        height: 60px;
+        width: auto;
+        max-width: 120px;
+        object-fit: contain;
+    }
+
+    /* Section Témoignages */
+    .testimonials-section {
+        background: var(--background-light);
+        padding: 80px 0;
+    }
+
+    .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+    }
+
+    .testimonial-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .testimonial-rating {
+        display: flex;
+        gap: 0.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .testimonial-rating i {
+        color: var(--accent-color);
+        font-size: 1.1rem;
+    }
+
+    .testimonial-text {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--text-color);
+        margin-bottom: 1.5rem;
+        font-style: italic;
+    }
+
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .author-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-color);
+        margin-bottom: 0.25rem;
+    }
+
+    .author-title {
+        font-size: 0.9rem;
+        color: var(--text-light);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes countUp {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .hero-categories {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .products-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+        }
+
+        .hero-categories {
+            grid-template-columns: 1fr;
+        }
+
+        .products-grid {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .services-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .brands-slider {
+            gap: 2rem;
+        }
+
+        .testimonials-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero-title {
+            font-size: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+        }
+
+        .products-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script>
+    // Animation des compteurs
+    function animateCounters() {
+        const counters = document.querySelectorAll('.stat-number');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.dataset.target);
+                    const duration = 2000; // 2 secondes
+                    const step = target / (duration / 16); // 60 FPS
+                    let current = 0;
+
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            counter.textContent = target.toLocaleString();
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.floor(current).toLocaleString();
+                        }
+                    }, 16);
+
+                    observer.unobserve(counter);
+                }
+            });
+        });
+
+        counters.forEach(counter => observer.observe(counter));
+    }
+
+    // Gestion du panier
+    function addToCart(productId) {
+        // Animation du bouton
+        const btn = event.target;
+        const originalText = btn.innerHTML;
+
+        btn.innerHTML = '<i class="fas fa-check"></i> Ajouté !';
+        btn.style.background = 'var(--success-color)';
+
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.style.background = '';
+        }, 2000);
+
+        // Logique d'ajout au panier
+        console.log(`Produit ${productId} ajouté au panier`);
+
+        // Mettre à jour le compteur du panier
+        updateCartCount();
+    }
+
+    // Gestion des favoris
+    function addToWishlist(productId) {
+        const btn = event.target;
+        const icon = btn.querySelector('i');
+
+        if (icon.classList.contains('far')) {
+            icon.classList.remove('far');
+            icon.classList.add('fas');
+            btn.style.color = 'var(--danger-color)';
+            btn.style.borderColor = 'var(--danger-color)';
+        } else {
+            icon.classList.remove('fas');
+            icon.classList.add('far');
+            btn.style.color = '';
+            btn.style.borderColor = '';
+        }
+
+        console.log(`Produit ${productId} ajouté/retiré des favoris`);
+    }
+
+    // Aperçu rapide
+    function quickView(productId) {
+        console.log(`Aperçu rapide du produit ${productId}`);
+        // Ici vous pouvez ouvrir une modal avec les détails du produit
+    }
+
+    // Mise à jour du compteur du panier
+    function updateCartCount() {
+        const cartCount = document.querySelector('.cart-count');
+        if (cartCount) {
+            let currentCount = parseInt(cartCount.textContent) || 0;
+            cartCount.textContent = currentCount + 1;
+
+            // Animation du compteur
+            cartCount.style.transform = 'scale(1.3)';
+            setTimeout(() => {
+                cartCount.style.transform = 'scale(1)';
+            }, 200);
+        }
+    }
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', function() {
+        // Démarrer l'animation des compteurs
+        animateCounters();
+
+        // Animation au scroll (si AOS est disponible)
+        if (typeof AOS !== 'undefined') {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 100
+            });
+        }
+
+        // Gestion des erreurs d'images
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('error', function() {
+                if (!this.dataset.fallback) {
+                    this.dataset.fallback = 'true';
+                    // Générer une image de fallback basée sur le contexte
+                    const alt = this.alt || 'Produit';
+                    const placeholder = `https://via.placeholder.com/300x200/f8f9fa/666666?text=${encodeURIComponent(alt)}`;
+                    this.src = placeholder;
+                }
+            });
+        });
+
+        // Effet de hover sur les cartes
+        document.querySelectorAll('.product-card, .service-card, .testimonial-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+</body>
+</html>

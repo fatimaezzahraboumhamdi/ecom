@@ -25,28 +25,28 @@ public class Product {
     private Long id;
 
     @Column(nullable = false)
-    @NotBlank
+    @NotBlank(message = "Le nom du produit est obligatoire")
     private String name;
 
     @Column(columnDefinition = "TEXT")
     private String description;
 
     @Column(nullable = false, precision = 10, scale = 2)
-    @NotNull
-    @DecimalMin(value = "0.0", inclusive = false)
+    @NotNull(message = "Le prix est obligatoire")
+    @DecimalMin(value = "0.0", inclusive = false, message = "Le prix doit être positif")
     private BigDecimal price;
 
     @Column
     private String imageUrl;
 
     @Column(nullable = false)
-    @NotNull
-    @Min(0)
+    @NotNull(message = "Le stock est obligatoire")
+    @Min(value = 0, message = "Le stock ne peut pas être négatif")
     private Integer stock;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id", nullable = false)
-    @NotNull
+    @NotNull(message = "La catégorie est obligatoire")
     private Category category;
 
     @Column(nullable = false)
@@ -55,11 +55,35 @@ public class Product {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<OrderItem> orderItems = new ArrayList<>();
+
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Cart> cartItems = new ArrayList<>();
 
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+        if (active == null) {
+            active = true;
+        }
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    // Méthodes utilitaires
+    public boolean isInStock() {
+        return stock != null && stock > 0;
+    }
+
+    public boolean isLowStock(int threshold) {
+        return stock != null && stock <= threshold;
     }
 }
